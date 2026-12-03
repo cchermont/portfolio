@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carlos Chermont · Editor de vídeo & Motion Designer</title>
+  <meta name="description" content="Portfólio de Carlos Chermont: edição de vídeo para YouTube, marcas e eventos, e motion design." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Fundo animado: círculos de contorno que flutuam e reagem ao mouse -->
+  <div class="bg" aria-hidden="true">
+    <span class="ring r1" data-depth="18"></span>
+    <span class="ring r2" data-depth="-26"></span>
+    <span class="ring r3" data-depth="12"></span>
+    <span class="ring r4" data-depth="-14"></span>
+    <span class="ring r5" data-depth="30"></span>
+    <span class="dot d1" data-depth="-40"></span>
+    <span class="dot d2" data-depth="36"></span>
+    <span class="dot d3" data-depth="-22"></span>
+  </div>
+
+  <header class="nav">
+    <a href="#inicio" class="logo">
+      <span class="logo-mark"></span>Carlos Chermont
+    </a>
+    <nav class="nav-links">
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#destaque">Destaque</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+    <a href="#contato" class="btn btn-dark"><b class="hide-sm">Vamos conversar</b><b class="show-sm">Contato</b></a>
+  </header>
+
+  <main>
+    <!-- HERO + SHOWREEL -->
+    <section class="hero" id="inicio">
+      <div class="hero-text reveal">
+        <p class="eyebrow">Editor de vídeo &amp; Motion Designer</p>
+        <h1>Carlos<br /><span class="accent">Chermont</span></h1>
+      </div>
+
+      <a href="#trabalhos" class="card card-lime hero-pitch reveal">
+        <p class="pitch-title">Edito vídeos que prendem do primeiro ao último frame</p>
+        <p class="pitch-sub">YouTube, marcas e eventos, e às vezes também estou atrás da câmera.</p>
+        <svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8 L32 32 M32 14 V32 H14" /></svg>
+      </a>
+
+      <div class="card card-violet stat reveal">
+        <span class="stat-num" data-count="395" data-suffix=" mil">0</span>
+        <span class="stat-label">visualizações no vídeo mais visto</span>
+      </div>
+      <div class="card card-dark stat reveal">
+        <span class="stat-num" data-count="3" data-suffix=" anos">0</span>
+        <span class="stat-label">editando e animando</span>
+      </div>
+
+      <button class="card showreel reveal" id="showreel" data-play aria-label="Assistir ao showreel">
+        <div class="showreel-media" id="showreelMedia">
+          <div class="showreel-placeholder">
+            <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+          </div>
+        </div>
+        <div class="showreel-ui">
+          <span class="chip chip-light">Showreel 2026</span>
+          <span class="play-btn big"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+          <span class="showreel-soon" id="showreelSoon">em breve</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- faixa em movimento -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Motion design</span><i></i><span>Edição para YouTube</span><i></i><span>Animação 2D</span><i></i><span>Comerciais</span><i></i><span>Captação</span><i></i>
+        <span>Motion design</span><i></i><span>Edição para YouTube</span><i></i><span>Animação 2D</span><i></i><span>Comerciais</span><i></i><span>Captação</span><i></i>
+      </div>
+    </div>
+
+    <!-- TRABALHOS (carrossel) -->
+    <section class="section" id="trabalhos">
+      <div class="section-head reveal">
+        <h2>Trabalhos selecionados</h2>
+        <div class="carousel-ctrl">
+          <button class="round-btn" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg></button>
+          <button class="round-btn" data-dir="1" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg></button>
+        </div>
+      </div>
+      <div class="carousel reveal" id="carousel"></div>
+    </section>
+
+    <!-- DESTAQUE: Joguei no Grupo -->
+    <section class="section" id="destaque">
+      <div class="section-head reveal">
+        <h2>Em destaque</h2>
+        <span class="chip chip-outline">O vídeo mais visto do canal</span>
+      </div>
+
+      <div class="feature">
+        <button class="card card-dark feature-video reveal" id="featureVideo" data-play aria-label="Assistir ao vídeo em destaque">
+          <div class="feature-thumb"><img id="featureThumb" alt="" loading="lazy" /></div>
+          <div class="feature-info">
+            <div>
+              <span class="chip chip-lime" id="featureChannel"></span>
+              <h3 id="featureTitle"></h3>
+            </div>
+            <span class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+          </div>
+        </button>
+
+        <div class="card card-violet feature-stat reveal">
+          <span class="stat-num xl" id="featureViews">0</span>
+          <span class="stat-label">visualizações</span>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="card card-lime feature-note reveal">
+          <p>Edição e construção narrativa para o <strong id="featureChannel2"></strong>. Foi muito bom ver o público curtindo o resultado.</p>
+        </div>
+
+        <div class="card feature-comments reveal">
+          <div class="comments-head">
+            <h3>O que o público disse</h3>
+            <span class="muted">clique para ampliar</span>
+          </div>
+          <div class="comments-marquee" id="comments"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE + CONTATO -->
+    <section class="section about" id="sobre">
+      <div class="card card-dark about-card reveal">
+        <p class="eyebrow lime">Sobre mim</p>
+        <p class="about-text">Faço edição e motion há 3 anos, e de vez em quando troco a timeline pela câmera para gravar eventos. Um dos projetos de que mais me orgulho foi editar o vídeo mais visto do canal Joguei no Grupo.</p>
+        <div class="skills">
+          <span class="chip chip-ghost">Edição para YouTube</span>
+          <span class="chip chip-ghost">Motion design</span>
+          <span class="chip chip-ghost">Animação 2D</span>
+          <span class="chip chip-ghost">After Effects</span>
+          <span class="chip chip-ghost">Captação de eventos</span>
+        </div>
+      </div>
+
+      <div class="card card-lime contact-card reveal" id="contato">
+        <h2>Tem um projeto em mente?</h2>
+        <p>Vamos conversar. Estou disponível para novos projetos e parcerias recorrentes.</p>
+        <div class="contact-links">
+          <a class="btn btn-dark" href="mailto:carlos.chermont123@gmail.com">E-mail <span>↗</span></a>
+          <a class="btn btn-dark" href="https://wa.me/5518996901172" target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
+          <a class="btn btn-dark" href="https://www.instagram.com/carlos_chermont" target="_blank" rel="noopener">Instagram <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Carlos Chermont · Editor de vídeo &amp; Motion Designer · <span id="year"></span></footer>
+
+  <!-- Modal do player do YouTube -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <button class="modal-close" data-close aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+    <div class="modal-box" id="modalBox" role="dialog" aria-modal="true" aria-label="Player de vídeo">
+      <div class="modal-frame" id="modalFrame"></div>
+      <p class="modal-caption" id="modalCaption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
