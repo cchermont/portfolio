@@ -6,6 +6,9 @@
    formato   = "horizontal" (16:9) ou "vertical" (9:16).
                Se deixar em branco, o site tenta descobrir sozinho.
    ========================================================= */
+// Cole aqui sua chave da YouTube Data API v3 (vazio = usa o número fixo)
+const YOUTUBE_API_KEY = "AIzaSyAmVKRcUtmFUQmvx7H0AMvpflNgmG0mDeg";
+
 const SITE = {
   // Cole aqui o ID do showreel quando subir no YouTube (ex.: "AbC123xYz")
   showreel: { youtubeId: "", formato: "horizontal" },
@@ -274,10 +277,32 @@ function parallax() {
   addEventListener("scroll", () => { sy = scrollY; queue(); }, { passive: true });
 }
 
+/* ---------- Views do YouTube ---------- */
+async function updateViews() {
+  if (!YOUTUBE_API_KEY) return;
+  const d = SITE.destaque;
+  try {
+    const url = `https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${d.youtubeId}&key=${YOUTUBE_API_KEY}`;
+    const res = await fetch(url, { signal: AbortSignal.timeout(2500) });
+    if (!res.ok) return;
+    const views = Number((await res.json()).items?.[0]?.statistics?.viewCount);
+    if (!views) return;
+    const mil = Math.floor(views / 1000);
+    d.visualizacoes = mil * 1000;
+    $(".hero .stat-num[data-count]").dataset.count = mil;
+    SITE.trabalhos.filter((t) => t.youtubeId === d.youtubeId && t.selo)
+      .forEach((t) => (t.selo = `${mil} mil views`));
+  } catch {
+    // se a consulta falhar, fica o número fixo
+  }
+}
+
 /* ---------- Início ---------- */
 buildShowreel();
-buildFeature();
-buildCarousel();
-document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+updateViews().then(() => {
+  buildFeature();
+  buildCarousel();
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+});
 parallax();
 $("#year").textContent = new Date().getFullYear();
