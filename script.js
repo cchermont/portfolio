@@ -49,8 +49,8 @@ const SITE = {
     titulo: "Casa Joke: a Casa do Y",
     visualizacoes: 395000,
     // Coloque os prints na pasta assets/comentarios e liste os arquivos aqui:
-    // ex.: ["assets/comentarios/1.png", "assets/comentarios/2.png"]
-    comentarios: ["assets/comentarios/1.png", "assets/comentarios/2.png", "assets/comentarios/3.png", "assets/comentarios/4.png", "assets/comentarios/5.png", "assets/comentarios/6.png", "assets/comentarios/7.png", "assets/comentarios/8.png", "assets/comentarios/9.png", "assets/comentarios/10.png", "assets/comentarios/11.png", "assets/comentarios/12.png"],
+    // ex.: ["assets/comentarios/1.jpg", "assets/comentarios/2.jpg"]
+    comentarios: ["assets/comentarios/1.jpg", "assets/comentarios/2.jpg", "assets/comentarios/3.jpg", "assets/comentarios/4.jpg", "assets/comentarios/5.jpg", "assets/comentarios/6.jpg", "assets/comentarios/7.jpg", "assets/comentarios/8.jpg", "assets/comentarios/9.jpg", "assets/comentarios/10.jpg", "assets/comentarios/11.jpg", "assets/comentarios/12.jpg"],
   },
 };
 
